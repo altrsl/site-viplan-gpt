@@ -49,6 +49,9 @@ export function SiteFooter() {
         <div className="site-shell">
           <span>© {new Date().getFullYear()} Viplan Vidros Temperados.</span>
           <span>Transparência que transforma espaços.</span>
+          <Link className="site-footer__admin-link" href="/admin/login">
+            Área do administrador
+          </Link>
         </div>
       </div>
     </footer>
