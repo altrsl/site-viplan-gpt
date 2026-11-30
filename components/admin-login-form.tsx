@@ -16,17 +16,30 @@ export default function AdminLoginForm() {
     setErrorMessage("");
     setLoading(true);
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    try {
+      const supabase = createClient();
+      const signInRequest = supabase.auth.signInWithPassword({ email, password });
+      const timeout = new Promise<never>((_, reject) => {
+        setTimeout(() => reject(new Error("timeout")), 15000);
+      });
 
-    if (error) {
-      setErrorMessage("Não foi possível entrar. Confira o e-mail e a senha.");
+      const { error } = await Promise.race([signInRequest, timeout]);
+
+      if (error) {
+        setErrorMessage("Não foi possível entrar. Confira o e-mail e a senha.");
+        setLoading(false);
+        return;
+      }
+
       setLoading(false);
-      return;
+      router.replace("/admin");
+      router.refresh();
+    } catch {
+      setErrorMessage(
+        "A conexão com o serviço de autenticação demorou demais ou falhou. Atualize a página e tente novamente.",
+      );
+      setLoading(false);
     }
-
-    router.replace("/admin");
-    router.refresh();
   }
 
   return (
