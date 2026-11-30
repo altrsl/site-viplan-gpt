@@ -18,7 +18,7 @@ export default function AdminLoginForm() {
 
     try {
       const supabase = createClient();
-      const signInRequest = supabase.auth.signInWithPassword({ email, password });
+      const signInRequest = supabase.auth.signInWithPassword({ email: email.trim(), password });
       const timeout = new Promise<never>((_, reject) => {
         setTimeout(() => reject(new Error("timeout")), 15000);
       });
@@ -26,7 +26,7 @@ export default function AdminLoginForm() {
       const { error } = await Promise.race([signInRequest, timeout]);
 
       if (error) {
-        setErrorMessage("Não foi possível entrar. Confira o e-mail e a senha.");
+        setErrorMessage(error.message ? `${error.message}${error.code ? ` (código: ${error.code})` : ""}` : "O Supabase recusou a autenticação sem informar o motivo.");
         setLoading(false);
         return;
       }
