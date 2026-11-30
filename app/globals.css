@@ -440,3 +440,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .partners-placeholder { min-height: 260px; }
   .partnerships-cta { width: 100%; max-width: 340px; }
 }
+
+
+/* Discreet administrator access in the institutional footer */
+.site-footer__admin-link {
+  color: rgba(255,255,255,.48);
+  font-size: .72rem;
+  transition: color .2s ease;
+}
+.site-footer__admin-link:hover {
+  color: rgba(255,255,255,.9);
+}
