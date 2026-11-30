@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AdminLoginForm from "@/components/admin-login-form";
 
 export const metadata = {
   title: "Acesso administrativo",
@@ -14,10 +15,8 @@ export default function AdminLoginPage() {
           Acesso do administrador
         </h1>
         <p className="mt-4 text-sm leading-7 text-slate-500">
-          Esta área é exclusiva para a administração do site da Viplan.
-          Entre com suas credenciais administrativas para continuar.
+          Entre com suas credenciais administrativas para acessar o painel da Viplan.
         </p>
-
         <div className="mt-8 rounded-2xl border border-[#d9edf1] bg-[#f3fafb] p-5">
           <div className="flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-[#075b91] shadow-sm" aria-hidden="true">
@@ -27,44 +26,13 @@ export default function AdminLoginPage() {
                 <path d="M12 14v2" />
               </svg>
             </span>
-            <strong className="text-sm text-[#102b43]">Autenticação em preparação</strong>
+            <strong className="text-sm text-[#102b43]">Acesso protegido</strong>
           </div>
           <p className="mt-3 text-sm leading-6 text-slate-600">
-            A conexão segura com o Supabase será configurada na próxima etapa.
-            Até lá, o formulário de acesso permanece desativado.
+            Somente contas autorizadas pela administração poderão acessar o painel.
           </p>
         </div>
-
-        <form className="mt-8 space-y-5" aria-label="Formulário de acesso administrativo">
-          <label className="block text-sm font-semibold text-[#29465d]">
-            E-mail administrativo
-            <input
-              autoComplete="username"
-              className="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-400"
-              disabled
-              placeholder="admin@viplan.com.br"
-              type="email"
-            />
-          </label>
-          <label className="block text-sm font-semibold text-[#29465d]">
-            Senha
-            <input
-              autoComplete="current-password"
-              className="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-400"
-              disabled
-              placeholder="••••••••••••"
-              type="password"
-            />
-          </label>
-          <button
-            className="flex min-h-[52px] w-full cursor-not-allowed items-center justify-center rounded-full bg-slate-300 px-6 text-sm font-bold text-white"
-            disabled
-            type="button"
-          >
-            Entrar no painel
-          </button>
-        </form>
-
+        <AdminLoginForm />
         <Link className="mt-7 inline-flex text-sm font-bold text-[#075b91] transition-colors hover:text-[#20b8d2]" href="/">
           <span aria-hidden="true" className="mr-2">←</span>
           Voltar ao site
