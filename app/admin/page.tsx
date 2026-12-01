@@ -6,14 +6,41 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Painel administrativo | Viplan",
-  description: "Área administrativa do site da Viplan.",
+  description: "Central de gestão do site da Viplan.",
 };
 
-const menuItems = [
-  { label: "Visão geral", detail: "Resumo do painel", active: true },
-  { label: "Conteúdo do site", detail: "Textos e seções", active: false },
-  { label: "Imagens", detail: "Fotos e banners", active: false },
-  { label: "Biblioteca de mídia", detail: "Arquivos enviados", active: false },
+const navigationGroups = [
+  {
+    title: "Principal",
+    items: [{ label: "Visão geral", icon: "⌂", active: true }],
+  },
+  {
+    title: "Gestão do site",
+    items: [
+      { label: "Conteúdo e páginas", icon: "▤" },
+      { label: "Imagens e arquivos", icon: "▧" },
+      { label: "SEO", icon: "⌕" },
+      { label: "Formulários e contatos", icon: "✉" },
+    ],
+  },
+  {
+    title: "Desempenho",
+    items: [
+      { label: "Tráfego e audiência", icon: "◷" },
+      { label: "Relatórios", icon: "▥" },
+    ],
+  },
+  {
+    title: "Sistema",
+    items: [{ label: "Configurações", icon: "⚙" }],
+  },
+];
+
+const metrics = [
+  { label: "Visitantes", helper: "Pessoas que acessaram o site", icon: "◉" },
+  { label: "Visualizações de página", helper: "Páginas visualizadas no período", icon: "▤" },
+  { label: "Taxa de engajamento", helper: "Interação dos visitantes", icon: "⌁" },
+  { label: "Tempo médio", helper: "Duração média das visitas", icon: "◷" },
 ];
 
 export default async function AdminPage() {
@@ -51,79 +78,160 @@ export default async function AdminPage() {
   }
 
   return (
-    <section className="admin-dashboard min-h-[760px] bg-[#f3f7f9]">
-      <div className="flex min-h-[760px] flex-col md:flex-row">
-        <aside className="w-full shrink-0 border-b border-[#e2eaf0] bg-white p-5 md:min-h-[760px] md:w-[270px] md:border-b-0 md:border-r md:p-7">
-          <Link href="/" className="inline-flex items-center gap-3" aria-label="Viplan - voltar ao site">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e9f7fa] text-lg font-black text-[#075b91]">V</span>
-            <span className="text-xl font-black tracking-[-.06em] text-[#102b43]">Viplan<span className="text-[#20b8d2]">.</span></span>
-          </Link>
-          <div className="mt-10">
-            <p className="px-3 text-[10px] font-extrabold uppercase tracking-[.18em] text-slate-400">Administração</p>
-            <nav aria-label="Menu administrativo" className="mt-3 grid gap-1">
-              {menuItems.map((item) => (
+    <section className="admin-dashboard">
+      <aside className="admin-sidebar">
+        <Link href="/" className="admin-brand" aria-label="Viplan - voltar ao site">
+          <span className="admin-brand__symbol">V</span>
+          <span className="admin-brand__name">Viplan<span>.</span></span>
+        </Link>
+
+        <div className="admin-sidebar__label">Painel de controle</div>
+        <nav aria-label="Menu administrativo" className="admin-nav">
+          {navigationGroups.map((group) => (
+            <div className="admin-nav__group" key={group.title}>
+              <p className="admin-nav__heading">{group.title}</p>
+              {group.items.map((item) => (
                 <div
-                  key={item.label}
                   aria-current={item.active ? "page" : undefined}
                   aria-disabled={!item.active}
-                  className={`flex items-center justify-between rounded-xl px-3 py-3 ${item.active ? "bg-[#eaf6fa] text-[#075b91]" : "text-slate-400"}`}
-                  title={item.active ? item.detail : "Disponível em uma próxima etapa"}
+                  className={item.active ? "admin-nav__item is-active" : "admin-nav__item is-disabled"}
+                  key={item.label}
+                  title={item.active ? "Página atual" : "Módulo previsto para uma próxima etapa"}
                 >
-                  <span className="text-sm font-bold">{item.label}</span>
-                  {!item.active ? <span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-slate-400">Em breve</span> : null}
+                  <span className="admin-nav__icon" aria-hidden="true">{item.icon}</span>
+                  <span>{item.label}</span>
+                  {!item.active ? <span className="admin-nav__soon">Em breve</span> : null}
                 </div>
               ))}
-            </nav>
-          </div>
-          <div className="mt-10 border-t border-slate-100 pt-5">
-            <Link href="/" className="flex items-center gap-2 px-3 py-2 text-sm font-semibold text-slate-500 transition hover:text-[#075b91]">
-              <span aria-hidden="true">↗</span> Visualizar site
-            </Link>
-            <form action="/admin/logout" method="post" className="mt-1">
-              <button className="w-full rounded-xl px-3 py-2 text-left text-sm font-semibold text-slate-500 transition hover:bg-red-50 hover:text-red-600" type="submit">
-                Sair do painel
-              </button>
-            </form>
-          </div>
-        </aside>
-
-        <div className="min-w-0 flex-1 px-5 py-8 md:px-10 md:py-10">
-          <header className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[.16em] text-[#20a9c2]">Viplan – Vidros Temperados</p>
-              <h1 className="mt-2 text-3xl font-semibold tracking-[-.055em] text-[#102b43] md:text-4xl">Painel administrativo</h1>
-              <p className="mt-2 text-sm text-slate-500">Gerencie as informações e imagens do site em um só lugar.</p>
             </div>
-            <span className="rounded-full border border-[#dce9ee] bg-white px-4 py-2 text-xs font-bold text-[#397087]">Acesso autorizado</span>
-          </header>
+          ))}
+        </nav>
 
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <article className="rounded-2xl border border-[#e3ebef] bg-white p-6 shadow-[0_8px_28px_rgba(16,43,67,.035)]">
-              <span className="text-xs font-bold uppercase tracking-[.12em] text-slate-400">Próxima ferramenta</span>
-              <h2 className="mt-3 text-lg font-bold text-[#102b43]">Conteúdo do site</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">Editar textos, títulos e informações das páginas sem precisar alterar código.</p>
-              <span className="mt-5 inline-flex rounded-full bg-[#f1f5f7] px-3 py-1.5 text-[11px] font-bold text-slate-500">Em desenvolvimento</span>
-            </article>
-            <article className="rounded-2xl border border-[#e3ebef] bg-white p-6 shadow-[0_8px_28px_rgba(16,43,67,.035)]">
-              <span className="text-xs font-bold uppercase tracking-[.12em] text-slate-400">Próxima ferramenta</span>
-              <h2 className="mt-3 text-lg font-bold text-[#102b43]">Imagens e arquivos</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">Enviar fotos, substituir imagens e organizar os arquivos usados no site.</p>
-              <span className="mt-5 inline-flex rounded-full bg-[#f1f5f7] px-3 py-1.5 text-[11px] font-bold text-slate-500">Em desenvolvimento</span>
-            </article>
-            <article className="rounded-2xl border border-[#e3ebef] bg-white p-6 shadow-[0_8px_28px_rgba(16,43,67,.035)]">
-              <span className="text-xs font-bold uppercase tracking-[.12em] text-slate-400">Atalho</span>
-              <h2 className="mt-3 text-lg font-bold text-[#102b43]">Site publicado</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">Acesse a versão pública para conferir como as alterações aparecem para os visitantes.</p>
-              <Link href="/" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#075b91] hover:text-[#20b8d2]">Abrir site <span aria-hidden="true">↗</span></Link>
-            </article>
+        <div className="admin-sidebar__bottom">
+          <Link href="/" className="admin-sidebar__link">
+            <span aria-hidden="true">↗</span> Visualizar site
+          </Link>
+          <form action="/admin/logout" method="post">
+            <button className="admin-sidebar__logout" type="submit">
+              <span aria-hidden="true">⇥</span> Sair do painel
+            </button>
+          </form>
+          <div className="admin-sidebar__version">VIPLAN · ÁREA ADMINISTRATIVA</div>
+        </div>
+      </aside>
+
+      <div className="admin-main">
+        <header className="admin-topbar">
+          <div className="admin-breadcrumb">Administração <span>/</span> Visão geral</div>
+          <div className="admin-topbar__right">
+            <span className="admin-access"><i /> Acesso autorizado</span>
+            <span className="admin-avatar" aria-label="Administrador">A</span>
+          </div>
+        </header>
+
+        <div className="admin-content">
+          <div className="admin-page-heading">
+            <div>
+              <p className="admin-kicker">VIPLAN – VIDROS TEMPERADOS</p>
+              <h1>Visão geral</h1>
+              <p>Acompanhe o desempenho e gerencie a presença digital da Viplan.</p>
+            </div>
+            <Link className="admin-view-site" href="/">Abrir site publicado <span aria-hidden="true">↗</span></Link>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-[#dcecf0] bg-[#f7fcfd] p-6">
-            <h2 className="text-sm font-bold text-[#102b43]">Estrutura inicial do painel</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-              O acesso e a área restrita estão ativos. As ferramentas de edição serão habilitadas em seguida, começando pelo gerenciamento de imagens e conteúdo do site. Os itens marcados como “Em breve” ainda não executam alterações.
-            </p>
-          </div>
+          <section className="admin-section" aria-labelledby="analytics-title">
+            <div className="admin-section__heading">
+              <div>
+                <h2 id="analytics-title">Desempenho do site</h2>
+                <p>Indicadores de audiência e comportamento dos visitantes.</p>
+              </div>
+              <span className="admin-period">Últimos 30 dias</span>
+            </div>
+
+            <div className="admin-metrics">
+              {metrics.map((metric) => (
+                <article className="admin-metric" key={metric.label}>
+                  <div className="admin-metric__top">
+                    <span>{metric.label}</span>
+                    <span className="admin-metric__icon" aria-hidden="true">{metric.icon}</span>
+                  </div>
+                  <div className="admin-metric__value">—</div>
+                  <div className="admin-metric__footer">
+                    <span className="admin-status-dot" />
+                    Aguardando integração
+                  </div>
+                  <p>{metric.helper}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="admin-analytics-grid">
+              <article className="admin-panel admin-chart-panel">
+                <div className="admin-panel__heading">
+                  <div>
+                    <h3>Acessos ao longo do tempo</h3>
+                    <p>Visão diária de visitantes e visualizações.</p>
+                  </div>
+                  <span className="admin-panel__tag">Google Analytics</span>
+                </div>
+                <div className="admin-chart-empty">
+                  <div className="admin-chart-empty__symbol" aria-hidden="true">⌁</div>
+                  <strong>Dados de audiência ainda não conectados</strong>
+                  <p>Conectaremos o Google Analytics para exibir os acessos reais, sem estimativas ou números fictícios.</p>
+                </div>
+              </article>
+
+              <article className="admin-panel admin-insights-panel">
+                <div className="admin-panel__heading">
+                  <div>
+                    <h3>Origem dos visitantes</h3>
+                    <p>De onde vem o público do site.</p>
+                  </div>
+                </div>
+                <div className="admin-source-empty">
+                  <span className="admin-source-empty__ring" aria-hidden="true">◎</span>
+                  <strong>Aguardando dados</strong>
+                  <p>As fontes de acesso aparecerão aqui após a integração de analytics.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section className="admin-section admin-management" aria-labelledby="management-title">
+            <div className="admin-section__heading">
+              <div>
+                <h2 id="management-title">Gestão do site</h2>
+                <p>Ferramentas administrativas previstas para as próximas entregas.</p>
+              </div>
+            </div>
+            <div className="admin-tools-grid">
+              <article className="admin-tool-card">
+                <span className="admin-tool-card__icon">▤</span>
+                <div><h3>Conteúdo e páginas</h3><p>Atualizar textos, títulos e informações institucionais.</p></div>
+                <span className="admin-tool-card__state">Em desenvolvimento</span>
+              </article>
+              <article className="admin-tool-card">
+                <span className="admin-tool-card__icon">▧</span>
+                <div><h3>Imagens e arquivos</h3><p>Enviar, substituir e organizar fotos e materiais do site.</p></div>
+                <span className="admin-tool-card__state">Em desenvolvimento</span>
+              </article>
+              <article className="admin-tool-card">
+                <span className="admin-tool-card__icon">⌕</span>
+                <div><h3>SEO e visibilidade</h3><p>Gerenciar títulos, descrições e informações para buscadores.</p></div>
+                <span className="admin-tool-card__state">Planejado</span>
+              </article>
+              <article className="admin-tool-card">
+                <span className="admin-tool-card__icon">✉</span>
+                <div><h3>Formulários e contatos</h3><p>Acompanhar mensagens e solicitações enviadas pelo site.</p></div>
+                <span className="admin-tool-card__state">Planejado</span>
+              </article>
+            </div>
+          </section>
+
+          <footer className="admin-content-footer">
+            <span>Viplan – Vidros Temperados</span>
+            <span>Painel administrativo · Acesso restrito</span>
+          </footer>
         </div>
       </div>
     </section>
