@@ -17,22 +17,22 @@ const navigationGroups = [
   {
     title: "Gestão do site",
     items: [
-      { label: "Conteúdo e páginas", icon: "▤" },
-      { label: "Imagens e arquivos", icon: "▧" },
-      { label: "SEO", icon: "⌕" },
-      { label: "Formulários e contatos", icon: "✉" },
+      { label: "Conteúdo e páginas", icon: "▤", active: false },
+      { label: "Imagens e arquivos", icon: "▧", active: false },
+      { label: "SEO", icon: "⌕", active: false },
+      { label: "Formulários e contatos", icon: "✉", active: false },
     ],
   },
   {
     title: "Desempenho",
     items: [
-      { label: "Tráfego e audiência", icon: "◷" },
-      { label: "Relatórios", icon: "▥" },
+      { label: "Tráfego e audiência", icon: "◷", active: false },
+      { label: "Relatórios", icon: "▥", active: false },
     ],
   },
   {
     title: "Sistema",
-    items: [{ label: "Configurações", icon: "⚙" }],
+    items: [{ label: "Configurações", icon: "⚙", active: false }],
   },
 ];
 
