@@ -92,7 +92,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-art-label { position: absolute; right: 3%; bottom: -4%; color: #8b9ba7; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; }
 .hero-bottom { position: relative; z-index: 2; display: flex; justify-content: space-between; padding-bottom: 24px; color: #93a2ad; font-size: .67rem; letter-spacing: .12em; text-transform: uppercase; }
 
-.section-space { padding-top: 112px; padding-bottom: 112px; }
+.section-space { padding-top: 78px; padding-bottom: 78px; }
 .intro-section { position: relative; overflow: hidden; background: #fff; }
 .intro-layout { display: grid; align-items: end; gap: 80px; grid-template-columns: 1.15fr .85fr; }
 .section-heading { margin: 22px 0 0; color: var(--color-ink); font-size: clamp(2.5rem,4.2vw,4.2rem); font-weight: 650; letter-spacing: -.07em; line-height: 1.05; }
