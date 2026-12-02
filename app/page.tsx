@@ -73,10 +73,30 @@ export default function HomePage() {
             role="img"
           >
             <div className="hero-photo__wash" />
-            <div className="hero-photo__caption">
-              <span>Viplan</span>
-              <strong>Vidros temperados</strong>
-            </div>
+            <a
+              className="hero-photo__location-card"
+              href="https://www.google.com/maps/place/R.+Silveira,+840+-+Tabuleiro,+Cambori%C3%BA+-+SC,+88348-264/@-27.0033721,-48.659926,592m/data=!3m2!1e3!4b1!4m6!3m5!1s0x94d8b5f20256a41f:0x27f4f951e52f7f6c!8m2!3d-27.0033721!4d-48.659926!16s%2Fg%2F11nnkvtx83?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ver localização da Viplan no Google Maps"
+            >
+              <iframe
+                className="hero-photo__map"
+                src="https://www.google.com/maps?q=Rua%20Silveira%2C%20840%2C%20Tabuleiro%2C%20Cambori%C3%BA%20-%20SC%2C%2088348-264&output=embed"
+                title="Localização da Viplan no Google Maps"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                tabIndex={-1}
+              />
+              <span className="hero-photo__location-label">
+                <span className="hero-photo__location-pin" aria-hidden="true">⌖</span>
+                <span>
+                  <strong>Encontre a Viplan</strong>
+                  <small>R. Silveira, 840 · Camboriú – SC</small>
+                </span>
+                <span className="hero-photo__location-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
           </div>
         </div>
         <div className="hero-bottom site-shell">
